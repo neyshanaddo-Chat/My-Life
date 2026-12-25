@@ -6,7 +6,7 @@ services:
     container_name: mini-me-server
     restart: unless-stopped
     env_file: .env
-    ports: ["127.0.0.1:8130:8130"]
+    ports: ["127.0.0.1:${LOCAL_PORT:-8130}:8130"]
     volumes: ["data:/data"]
     mem_limit: 256m
     pids_limit: 100
