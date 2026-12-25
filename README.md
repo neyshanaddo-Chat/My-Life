@@ -1,20 +1,10 @@
-# My Life — Personal Life Manager
+# Mini Me
 
-The everyday interface for my Personal Operating System: dashboard, tasks,
-goals (including the 100-Day AI Skills Project), notes & journal, and
-wellbeing — installable on phone and laptop, works offline.
+A companion app. How he's doing follows how you're doing.
 
-**Live app:** https://neyshanaddo-chat.github.io/My-Life/
+**Live:** https://neyshanaddo-chat.github.io/My-Life/mini-me/
 
-Your data is stored on your own device (IndexedDB), never in this repository.
-This repo is public and only holds code — never commit personal data,
-passwords or API keys.
+- `mini-me/`: the app. To release, raise the version in `mini-me/index.html` and `mini-me/version.json`.
+- `server/`: private server for encrypted backups and for nudges when the app is closed. Set up or update it with `sudo bash server/install.sh`. Reached only through Tailscale.
 
-- Architecture & decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- Data model: [docs/DATA-MODEL.md](docs/DATA-MODEL.md)
-- Roadmap & open decisions: [docs/ROADMAP.md](docs/ROADMAP.md)
-- Future Hub schema: [docs/hub-schema.sql](docs/hub-schema.sql)
-
-## Updating the app
-Bump `APP_VERSION` in `index.html` **and** `version.json` on every change, and
-add any new file to `FILES` in `sw.js`. Installed apps refresh within seconds.
+This repo is public and only holds code. Never put personal data, passwords or keys in it.

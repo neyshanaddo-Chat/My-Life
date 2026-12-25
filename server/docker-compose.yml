@@ -1,0 +1,16 @@
+# Separate from AI-TOS and n8n. Only this server itself can reach the port; Tailscale Serve is the way in.
+name: mini-me
+services:
+  server:
+    build: .
+    container_name: mini-me-server
+    restart: unless-stopped
+    env_file: .env
+    ports: ["127.0.0.1:8130:8130"]
+    volumes: ["data:/data"]
+    mem_limit: 192m
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+volumes:
+  data:
