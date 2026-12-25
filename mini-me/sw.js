@@ -5,7 +5,7 @@ self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim())); // other apps' saved copies are left alone
 self.addEventListener('fetch', (e) => {
   const q = e.request;
-  if (q.method !== 'GET' || new URL(q.url).origin !== location.origin || q.url.includes('version.json')) return;
+  if (q.method !== 'GET' || new URL(q.url).origin !== location.origin || q.url.includes('version.json') || new URL(q.url).pathname.startsWith('/v1/')) return; // the server's private requests go straight through
   e.respondWith(fetch(new Request(q.url, { cache: 'no-cache', credentials: 'same-origin' }))
     .then((r) => { if (r.ok) { const k = r.clone(); caches.open(CACHE).then((c) => c.put(q, k)); } return r; })
     .catch(() => caches.match(q, { ignoreSearch: true }).then((r) => r || caches.match('index.html'))));

@@ -8,7 +8,9 @@ services:
     env_file: .env
     ports: ["127.0.0.1:8130:8130"]
     volumes: ["data:/data"]
-    mem_limit: 192m
+    mem_limit: 256m
+    pids_limit: 100
+    tmpfs: [/tmp]
     read_only: true
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
